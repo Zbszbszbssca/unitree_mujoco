@@ -1,10 +1,10 @@
-<mujoco model="go2">
+<mujoco model="bw">
   <compiler angle="radian" meshdir="assets" autolimits="true" />
 
   <option cone="elliptic" impratio="100" />
 
   <default>
-    <default class="go2">
+    <default class="bw">
       <geom friction="0.4" margin="0.001" condim="1" />
       <joint axis="0 1 0" damping="0.1" armature="0.01" frictionloss="0.2" />
       <motor ctrlrange="-17.0 17.0" />
@@ -54,7 +54,7 @@
   </asset>
 
   <worldbody>
-    <body name="base_link" pos="3.7 -9.0 0.6" childclass="go2">
+    <body name="base_link" pos="3.7 -9.0 0.6" childclass="bw">
       <inertial pos="0.00027676 -0.0088849 -0.013996" mass="4.7" fullinertia="0.02140817 0.06703007 0.07949588 0.00001236 0.00000148 0.00005692"/>
       <freejoint />
       <geom mesh="base_4" material="gray" class="visual" />
