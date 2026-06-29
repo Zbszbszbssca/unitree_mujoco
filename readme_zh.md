@@ -1,5 +1,14 @@
 
 # 介绍
+
+## MuJoCo 版本
+本仓库基于 MuJoCo 3.3.3 测试。
+
+## 来源与版权说明
+本仓库是在 [legubiao/unitree_mujoco](https://github.com/legubiao/unitree_mujoco) 的基础上修改而来，原项目基于 Unitree Robotics SDK2 和 MuJoCo 开发。本 fork 主要包含项目相关的小幅修改，包括自定义机器人模型和场景更新。
+
+原始版权、作者署名以及第三方依赖的版权归各自作者所有。本仓库保留了原始 Unitree 许可证说明，详见 `LICENSE` 文件；更详细的许可证和版权信息请参考上游项目及各依赖包自身的说明。
+
 ## Unitree mujoco
 `unitree_mujoco` 是基于 `Unitree sdk2` 和 `mujoco` 开发的仿真器。用户使用 `Unitree_sdk2`、 `unitree_ros2` 和 `unitree_sdk2_python` 开发的控制程序可以方便地接入该仿真器，实现仿真到实物的开发流程。仓库别基于 c++ 和 python 实现了两个版本的仿真器， 其结构大致如下图所示:
 

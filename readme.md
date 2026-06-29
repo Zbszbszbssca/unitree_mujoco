@@ -15,7 +15,13 @@ Differences with origin unitree mujoco repo:
   * Anybotics Anymal B
   * Anybotics Anymal C
 
+## MuJoCo Version
+This repository has been tested with MuJoCo 3.3.3.
 
+## Attribution and Copyright Notice
+This repository is a modified fork of [legubiao/unitree_mujoco](https://github.com/legubiao/unitree_mujoco), which is based on Unitree Robotics SDK2 and MuJoCo. The changes in this fork are project-specific modifications, including custom robot model and scene updates.
+
+Original copyrights, authorship notices, and third-party dependencies belong to their respective authors. The original Unitree license notice is retained in the `LICENSE` file; please refer to upstream projects and package-level notices for detailed license and copyright information.
 
 ## Unitree mujoco
 `unitree_mujoco` is a simulator developed based on `Unitree sdk2` and `mujoco`. Users can easily integrate the control programs developed with `Unitree_sdk2`, `unitree_ros2`, and `unitree_sdk2_python` into this simulator, enabling a seamless transition from simulation to physical development. The repository includes two versions of the simulator implemented in C++ and Python, with a structure as follows:
