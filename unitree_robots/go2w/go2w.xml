@@ -7,7 +7,7 @@
     <default class="go2">
       <geom friction="0.4" margin="0.001" condim="1" />
       <joint axis="0 1 0" damping="0.1" armature="0.01" frictionloss="0.2" />
-      <motor ctrlrange="-25.0 25.0" />
+      <motor ctrlrange="-17.0 17.0" />
       <default class="abduction">
         <joint axis="1 0 0" range="-1.0472 1.0472" />
       </default>
@@ -20,8 +20,8 @@
         </default>
       </default>
       <default class="knee">
-        <joint range="-2.7227 -0.83776" />
-        <motor ctrlrange="-47.0 47.0" />
+        <joint range="-2.68 -0.88" />
+        <motor ctrlrange="-34.0 34.0" />
       </default>
       <default class="visual">
         <geom type="mesh" contype="0" conaffinity="0" group="2" />
@@ -29,7 +29,7 @@
       <default class="collision">
         <geom group="3" />
         <default class="foot">
-          <geom size="0.022" pos="-0.002 0 -0.1814" priority="1" condim="6"
+          <geom size="0.022" pos="-0.002 0 -0.2264" priority="1" condim="6"
             friction="0.8 0.02 0.01" />
         </default>
       </default>
@@ -42,198 +42,127 @@
     <material name="white" rgba="1 1 1 1" />
     <material name="gray" rgba="0.671705 0.692426 0.774270 1" />
 
-    <mesh file="base_0.obj" />
-    <mesh file="base_1.obj" />
-    <mesh file="base_2.obj" />
-    <mesh file="base_3.obj" />
+
     <mesh file="base_4.stl" />
-    <mesh file="hip_0.obj" />
-    <mesh file="hip_1.obj" />
-    <mesh file="thigh_0.obj" />
-    <mesh file="thigh_1.obj" />
-    <mesh file="thigh_mirror_0.obj" />
-    <mesh file="thigh_mirror_1.obj" />
-    <mesh file="calf_mirror_0.obj" />
-    <mesh file="calf_mirror_1.obj" />
+    <mesh file="hip_0.stl" />
+    <mesh file="hip_1.stl" />
+    <mesh file="thigh_0.stl" />
+    <mesh file="thigh_mirror_0.stl" />
     <mesh file="calf.stl" />
     <mesh file="calf_mirror.stl" />
-    <mesh file="foot.obj" />
     <mesh file="wheel.stl" />
   </asset>
 
   <worldbody>
-    <body name="base_link" pos="0 0 0.6" childclass="go2">
-      <inertial pos="0.021112 0 -0.005366" quat="-0.000543471 0.713435 -0.00173769 0.700719"
-        mass="4.9"
-        diaginertia="0.07577 0.06944 0.01731" />
+    <body name="base_link" pos="3.7 -9.0 0.6" childclass="go2">
+      <inertial pos="0.00027676 -0.0088849 -0.013996" mass="4.7" fullinertia="0.02140817 0.06703007 0.07949588 0.00001236 0.00000148 0.00005692"/>
       <freejoint />
       <geom mesh="base_4" material="gray" class="visual" />
-      <geom size="0.1881 0.04675 0.057" type="box" class="collision" />
-      <site name="imu" pos="-0.02557 0 0.04232" />
-      <body name="FL_hip" pos="0.1934 0.0465 0">
-        <inertial pos="-0.0054 0.00194 -0.000105" quat="0.497014 0.499245 0.505462 0.498237"
-          mass="0.5"
-          diaginertia="0.000652 0.000440 0.000354" />
+      <geom size="0.1631 0.1125 0.05125" type="box" class="collision" />
+      <site name="imu" pos="-0.01 0 0.01232" />
+
+      <!-- 左前腿 FL (基准) -->
+      <body name="FL_hip" pos="0.2265 0.055 -0.015">
+        <inertial pos="-0.0041211 0.0051556 0.00012878" mass="0.5966" fullinertia="0.00047082 0.00055549 0.00058369 -0.00001656 -0.00000158 0.00000172"/>
         <joint name="FL_hip_joint" class="abduction" />
         <geom mesh="hip_0" material="metal" class="visual" />
-        <geom mesh="hip_1" material="gray" class="visual" />
-        <geom size="0.046 0.02" pos="0 0.08 0" quat="1 1 0 0" type="cylinder" class="collision" />
-        <body name="FL_thigh" pos="0 0.0955 0">
-          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623"
-            mass="0.8"
-            diaginertia="0.00413 0.00405 0.000610" />
+        <geom size="0.0395 0.065" pos="0 0.04400 0" quat="0 0 0.7071 0.7071" type="cylinder" class="collision" />
+        <body name="FL_thigh" pos="0 0.1025 0">
+          <inertial pos="-0.0019016 -0.018616 -0.030116" mass="0.789" fullinertia="0.00402201 0.00396574 0.00054933 0.00002047 -0.00001747 0.0006155"/>
           <joint name="FL_thigh_joint" class="front_hip" />
           <geom mesh="thigh_0" material="metal" class="visual" />
-          <geom mesh="thigh_1" material="gray" class="visual" />
-          <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
-            type="box" class="collision" />
-          <body name="FL_calf" pos="0 0 -0.213">
-            <inertial pos="0.00629595 -0.000622121 -0.113259"
-              quat="0.710672 0.00154099 -0.00450087 0.703508"
-              mass="0.241352" diaginertia="0.0009558 0.0009388 3.408e-05" />
+          <geom size="0.08 0.016 0.018" pos="0 -0.005 -0.076" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+          <body name="FL_calf" pos="0 -0.004 -0.16">
+            <inertial pos="-0.000765487060335857 0.0183577890363815 -0.154926754684192" mass="0.377" fullinertia="0.00098633 0.00097543 0.00017669 -0.00000402 0.00001053 0.00013167"/>
             <joint name="FL_calf_joint" class="knee" />
             <geom mesh="calf" material="gray" class="visual" />
-            <geom size="0.012 0.06" pos="0.008 0 -0.06" quat="0.994493 0 -0.104807 0"
-              type="cylinder" class="collision" />
-            <geom size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0"
-              type="cylinder" class="collision" />
-
-            <body name="FL_wheel_link" pos="0 0.03 -0.1814">
-              <inertial pos="-0.0 0.005 -0.0"
-                quat="0.661419 0.248219 0.250051 0.662108" mass="0.98"
-                diaginertia="0.003 0.0016 0.0016" />
+            <geom size="0.0875 0.009 0.013" pos="0 0 -0.0575" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+            <body name="FL_wheel_link" pos="0 0.061 -0.18">
+              <inertial pos="3.61016876218034E-05 -0.0115832620181727 -8.02701045317655E-05" mass="0.6959" fullinertia="0.00216437 0.00415580 0.00216126 0.00000023 0.00000129 -0.00000010"/>
               <joint name="FL_wheel_joint" pos="0 0 0" axis="0 1 0" />
-              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0.0 0"
-                quat="0.0 1.0 0.0 0.0" />
-              <geom pos="0 0.0 0" quat="0.0 1.0 0.0 0.0" type="mesh" mesh="wheel" class="foot" />
+              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0 0" quat="0 1 0 0" />
+              <geom pos="0 0 0" quat="0 1 0 0" type="mesh" mesh="wheel" class="foot" />
             </body>
-
           </body>
         </body>
       </body>
-      <body name="FR_hip" pos="0.1934 -0.0465 0">
-        <inertial pos="-0.0054 -0.00194 -0.000105" quat="0.498237 0.505462 0.499245 0.497014"
-          mass="0.5"
-          diaginertia="0.000652 0.000440 0.000354" />
+
+      <!-- 右前腿 FR (轮足Z轴180°旋转，位置正确) -->
+      <body name="FR_hip" pos="0.2265 -0.055 -0.015">
+        <inertial pos="-0.00412110086860862 -0.00515558567865778 -0.000128782561909638" mass="0.5966" fullinertia="0.00047082 0.00055549 0.00058369 0.00001656 -0.00000158 -0.00000172"/>
         <joint name="FR_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 1 0 0" />
-        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 1 0 0" />
-        <geom size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder"
-          class="collision" />
-        <body name="FR_thigh" pos="0 -0.0955 0">
-          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533"
-            mass="0.8"
-            diaginertia="0.00413 0.00405 0.000610" />
+        <geom mesh="hip_1" material="gray" class="visual" />
+        <geom size="0.0395 0.065" pos="0 -0.04400 0" quat="0 0 0.7071 0.7071" type="cylinder" class="collision" />
+        <body name="FR_thigh" pos="0 -0.1025 0">
+          <inertial pos="-0.00259523230099878 0.0186262695145646 -0.0302700429178409" mass="0.789" fullinertia="0.00401635 0.00396002 0.00054814 -0.00002482 -0.00000596 -0.00061501"/>
           <joint name="FR_thigh_joint" class="front_hip" />
           <geom mesh="thigh_mirror_0" material="metal" class="visual" />
-          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
-          <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
-            type="box" class="collision" />
-          <body name="FR_calf" pos="0 0 -0.213">
-            <inertial pos="0.00629595 0.000622121 -0.113259"
-              quat="0.703508 -0.00450087 0.00154099 0.710672"
-              mass="0.241352" diaginertia="0.0009558 0.0009388 3.408e-05" />
+          <geom size="0.08 0.016 0.018" pos="0 0.005 -0.076" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+          <body name="FR_calf" pos="0 0.004 -0.16">
+            <inertial pos="-0.000765487060154446 -0.0183577890363256 -0.154926754684236" mass="0.377" fullinertia="0.00098633 0.00097543 0.00017669 0.00000402 0.00001053 -0.00013161"/>
             <joint name="FR_calf_joint" class="knee" />
             <geom mesh="calf_mirror" material="gray" class="visual" />
-            <geom size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0"
-              type="cylinder" class="collision" />
-            <geom size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0"
-              type="cylinder" class="collision" />
-
-            <body name="FR_wheel_link" pos="0 -0.03 -0.1814">
-              <inertial pos="-0.0 -0.005 -0.0"
-                quat="0.661419 0.248219 0.250051 0.662108" mass="0.98"
-                diaginertia="0.003 0.0016 0.0016" />
+            <geom size="0.0875 0.009 0.013" pos="0 0 -0.0575" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+            <body name="FR_wheel_link" pos="0 -0.061 -0.18">
+              <inertial pos="-6.04319150415145E-05 0.0115281589514315 6.39891023113126E-05" mass="0.6959" fullinertia="0.00216217 0.00415580 0.00216051 -0.00000003 0.00000184 -0.00000022"/>
               <joint name="FR_wheel_joint" pos="0 0 0" axis="0 1 0" />
-              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 -0.0 0" />
-              <geom pos="0 0.0 0" type="mesh" mesh="wheel" class="foot"/>
+              <!-- 修复：轮足绕Z轴180° -->
+              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0 0" quat="0 0 1 0" />
+              <geom pos="0 0 0" quat="0 0 1 0" type="mesh" mesh="wheel" class="foot" />
             </body>
-
           </body>
         </body>
       </body>
-      <body name="RL_hip" pos="-0.1934 0.0465 0">
-        <inertial pos="0.0054 0.00194 -0.000105" quat="0.505462 0.498237 0.497014 0.499245"
-          mass="0.5"
-          diaginertia="0.000652 0.000440 0.000354" />
+
+      <!-- 左后腿 RL (基准) -->
+      <body name="RL_hip" pos="-0.2265 0.055 -0.015">
+        <inertial pos="0.0040219 0.0051556 0.00011808" mass="0.5966" fullinertia="0.00047082 0.00055549 0.00058369 0.00001656 0.00000158 0.00000172"/>
         <joint name="RL_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual" quat="4.63268e-05 0 1 0" />
-        <geom mesh="hip_1" material="gray" class="visual" quat="4.63268e-05 0 1 0" />
-        <geom size="0.046 0.02" pos="0 0.08 0" quat="0.707107 0.707107 0 0" type="cylinder"
-          class="collision" />
-        <body name="RL_thigh" pos="0 0.0955 0">
-          <inertial pos="-0.00374 -0.0223 -0.0327" quat="0.829533 0.0847635 -0.0200632 0.551623"
-            mass="0.8"
-            diaginertia="0.00413 0.00405 0.000610" />
+        <geom mesh="hip_0" material="metal" class="visual" quat="0 0 1 0"/>
+        <geom size="0.0395 0.065" pos="0 0.04400 0" quat="0 0 0.7071 0.7071" type="cylinder" class="collision" />
+        <body name="RL_thigh" pos="0 0.1025 0">
+          <inertial pos="-0.0019016 -0.018616 -0.030116" mass="0.789" fullinertia="0.00402201 0.00396574 0.00054933 0.00002047 -0.00001747 0.0006155"/>
           <joint name="RL_thigh_joint" class="back_hip" />
           <geom mesh="thigh_0" material="metal" class="visual" />
-          <geom mesh="thigh_1" material="gray" class="visual" />
-          <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
-            type="box" class="collision" />
-          <body name="RL_calf" pos="0 0 -0.213">
-            <inertial pos="0.00629595 -0.000622121 -0.113259"
-              quat="0.710672 0.00154099 -0.00450087 0.703508"
-              mass="0.241352" diaginertia="0.0009558 0.0009388 3.408e-05" />
+          <geom size="0.08 0.016 0.018" pos="0 -0.005 -0.076" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+          <body name="RL_calf" pos="0 -0.004 -0.16">
+            <inertial pos="-0.000765487060374839 0.0183577890364096 -0.154926754683886" mass="0.377" fullinertia="0.00098633 0.00097543 0.00017669 -0.00000402 0.00001053 0.00013167"/>
             <joint name="RL_calf_joint" class="knee" />
             <geom mesh="calf" material="gray" class="visual" />
-            <geom size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0"
-              type="cylinder" class="collision" />
-            <geom size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0"
-              type="cylinder" class="collision" />
-
-            <body name="RL_wheel_link" pos="0 0.03 -0.1814">
-              <inertial pos="-0.0 0.005 -0.0"
-                quat="0.661419 0.248219 0.250051 0.662108" mass="0.98"
-                diaginertia="0.003 0.0016 0.0016" />
+            <geom size="0.0875 0.009 0.013" pos="0 0 -0.0575" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+            <body name="RL_wheel_link" pos="0 0.061 -0.18">
+              <inertial pos="-6.68495191993024E-05 -0.0115832620182446 -5.72517541582163E-05" mass="0.6959" fullinertia="0.00216437 0.00415580 0.00216126 0.00000023 0.00000129 -0.00000010"/>
               <joint name="RL_wheel_joint" pos="0 0 0" axis="0 1 0" />
-              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0.0 0"
-                quat="0.0 1.0 0.0 0.0" />
-              <geom pos="0 0.0 0" quat="0.0 1.0 0.0 0.0" type="mesh" mesh="wheel" class="foot"/>
+              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0 0" quat="0 1 0 0" />
+              <geom pos="0 0 0" quat="0 1 0 0" type="mesh" mesh="wheel" class="foot" />
             </body>
-
           </body>
         </body>
       </body>
-      <body name="RR_hip" pos="-0.1934 -0.0465 0">
-        <inertial pos="0.0054 -0.00194 -0.000105" quat="0.499245 0.497014 0.498237 0.505462"
-          mass="0.5"
-          diaginertia="0.000652 0.000440 0.000354" />
+
+      <!-- 右后腿 RR (轮足Z轴180°旋转，位置正确) -->
+      <body name="RR_hip" pos="-0.2265 -0.055 -0.015">
+        <inertial pos="0.0040219 -0.0051556 0.00011808" mass="0.5966" fullinertia="0.00047082 0.00055549 0.00058369 -0.00001656 0.00000158 -0.00000172"/>
         <joint name="RR_hip_joint" class="abduction" />
-        <geom mesh="hip_0" material="metal" class="visual"
-          quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
-        <geom mesh="hip_1" material="gray" class="visual"
-          quat="2.14617e-09 4.63268e-05 4.63268e-05 -1" />
-        <geom size="0.046 0.02" pos="0 -0.08 0" quat="0.707107 0.707107 0 0" type="cylinder"
-          class="collision" />
-        <body name="RR_thigh" pos="0 -0.0955 0">
-          <inertial pos="-0.00374 0.0223 -0.0327" quat="0.551623 -0.0200632 0.0847635 0.829533"
-            mass="0.8"
-            diaginertia="0.00413 0.00405 0.000610" />
+        <geom mesh="hip_1" material="gray" class="visual" quat="0 0 1 0"/>
+        <geom size="0.0395 0.065" pos="0 -0.04400 0" quat="0 0 0.7071 0.7071" type="cylinder" class="collision" />
+        <body name="RR_thigh" pos="0 -0.1025 0">
+          <inertial pos="-0.0025952 0.018626 -0.03027" mass="0.789" fullinertia="0.00401635 0.00396002 0.00054814 -0.00002482 -0.00000596 -0.00061501"/>
           <joint name="RR_thigh_joint" class="back_hip" />
           <geom mesh="thigh_mirror_0" material="metal" class="visual" />
-          <geom mesh="thigh_mirror_1" material="gray" class="visual" />
-          <geom size="0.1065 0.01225 0.017" pos="0 0 -0.1065" quat="0.707107 0 0.707107 0"
-            type="box" class="collision" />
-          <body name="RR_calf" pos="0 0 -0.213">
-            <inertial pos="0.00629595 0.000622121 -0.113259"
-              quat="0.703508 -0.00450087 0.00154099 0.710672"
-              mass="0.241352" diaginertia="0.0009558 0.0009388 3.408e-05" />
+          <geom size="0.08 0.016 0.018" pos="0 0.005 -0.076" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+          <body name="RR_calf" pos="0 0.004 -0.16">
+            <inertial pos="-0.000765487060289546 -0.0183577890363959 -0.154926754684203" mass="0.377" fullinertia="0.00098633 0.00097543 0.00017669 0.00000402 0.00001053 -0.00013161"/>
             <joint name="RR_calf_joint" class="knee" />
             <geom mesh="calf_mirror" material="gray" class="visual" />
-            <geom size="0.013 0.06" pos="0.01 0 -0.06" quat="0.995004 0 -0.0998334 0"
-              type="cylinder" class="collision" />
-            <geom size="0.011 0.0325" pos="0.02 0 -0.148" quat="0.999688 0 0.0249974 0"
-              type="cylinder" class="collision" />
-
-            <body name="RR_wheel_link" pos="0 -0.03 -0.1814">
-              <inertial pos="-0.0 -0.005 -0.0"
-                quat="0.661419 0.248219 0.250051 0.662108" mass="0.98"
-                diaginertia="0.003 0.0016 0.0016" />
+            <geom size="0.0875 0.009 0.013" pos="0 0 -0.0575" quat="0.7071 0 0.7071 0" type="box" class="collision" />
+            <body name="RR_wheel_link" pos="0 -0.061 -0.18">
+              <inertial pos="-3.00089498763562E-05 0.011528158951431 8.27410691662811E-05" mass="0.6959" fullinertia="0.00216217 0.00415580 0.00216051 -0.00000003 0.00000184 -0.00000022"/>
               <joint name="RR_wheel_joint" pos="0 0 0" axis="0 1 0" />
-              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 -0.00 0" />
-              <geom pos="0 0.0 0" type="mesh" mesh="wheel" class="foot"/>
+              <!-- 修复：轮足绕Z轴180° -->
+              <geom type="mesh" rgba="0.15 0.15 0.15 1" mesh="wheel" pos="0 0 0" quat="0 0 1 0" />
+              <geom pos="0 0 0" quat="0 0 1 0" type="mesh" mesh="wheel" class="foot" />
             </body>
-
           </body>
         </body>
       </body>
@@ -257,10 +186,10 @@
     <motor class="hip" name="RL_thigh" joint="RL_thigh_joint" />
     <motor class="knee" name="RL_calf" joint="RL_calf_joint" />
 
-    <motor ctrlrange="-15 15" name="FR_wheel" joint="FR_wheel_joint" />
-    <motor ctrlrange="-15 15" name="FL_wheel" joint="FL_wheel_joint" />
-    <motor ctrlrange="-15 15" name="RR_wheel" joint="RR_wheel_joint" />
-    <motor ctrlrange="-15 15" name="RL_wheel" joint="RL_wheel_joint" />
+    <motor ctrlrange="-12 12" name="FR_wheel" joint="FR_wheel_joint" />
+    <motor ctrlrange="-12 12" name="FL_wheel" joint="FL_wheel_joint" />
+    <motor ctrlrange="-12 12" name="RR_wheel" joint="RR_wheel_joint" />
+    <motor ctrlrange="-12 12" name="RL_wheel" joint="RL_wheel_joint" />
   </actuator>
 
   <sensor>
